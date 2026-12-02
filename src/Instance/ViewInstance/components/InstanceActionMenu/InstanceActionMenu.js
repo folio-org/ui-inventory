@@ -320,7 +320,7 @@ const InstanceActionMenu = ({
       {customLinks?.length > 0 && (
         <MenuSection
           id="instance-custom-links-menu-section"
-          label={intl.formatMessage({ id: 'ui-inventory.instanceCustomLinks' })}
+          label={intl.formatMessage({ id: 'ui-inventory.instanceExternalLinks' })}
         >
           { customLinks.map(customLink => {
             return (
@@ -328,7 +328,7 @@ const InstanceActionMenu = ({
                 key={customLink.id}
                 id={customLink.id}
                 icon="external-link"
-                messageId={intl.formatMessage({ id: 'ui-inventory.instanceCustomLinks.viewIn' }, { linkText: customLink.label })}
+                label={customLink.label}
                 onClickHandler={() => buildOnClickHandler(() => handleCustomLink(customLink.link))}
               />
             );
