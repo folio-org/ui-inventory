@@ -148,26 +148,26 @@ describe('InstanceActionMenu', () => {
   it('renders custom links', () => {
     renderInstanceActionMenu({ customLinks: defaultInstanceCustomLinks });
 
-    expect(screen.getByText('Custom links')).toBeInTheDocument();
-    expect(screen.getByText('View in Link 1')).toBeInTheDocument();
+    expect(screen.getByText('External links')).toBeInTheDocument();
+    expect(screen.getByText('Link 1')).toBeInTheDocument();
   });
 
   it('does not render the custom links section when there are no custom links', () => {
     renderInstanceActionMenu({ customLinks: [] });
 
-    expect(screen.queryByText('Custom links')).not.toBeInTheDocument();
+    expect(screen.queryByText('External links')).not.toBeInTheDocument();
   });
 
   it('does not render the custom links section when customLinks is not provided', () => {
     renderInstanceActionMenu();
 
-    expect(screen.queryByText('Custom links')).not.toBeInTheDocument();
+    expect(screen.queryByText('External links')).not.toBeInTheDocument();
   });
 
   it('calls onToggle and handleCustomLink when a custom link is clicked', () => {
     renderInstanceActionMenu({ customLinks: defaultInstanceCustomLinks });
 
-    const customLinkBtn = screen.getByRole('button', { name: /view in link 1/i });
+    const customLinkBtn = screen.getByRole('button', { name: /link 1/i });
     fireEvent.click(customLinkBtn);
 
     expect(onToggle).toHaveBeenCalled();
