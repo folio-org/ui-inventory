@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Field } from 'redux-form';
+import { Field } from 'react-final-form';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useHistory } from 'react-router-dom';
 
@@ -131,6 +131,7 @@ export const InstanceCustomLinksSettings = ({ resources, dataKey: _dataKey, ...p
             dismissPane={handleClose}
             getCustomErrorMessages={getCustomErrorMessages}
             columnWidths={columnWidths}
+            formType="final-form"
           />
         </TitleManager>
       </Paneset>
