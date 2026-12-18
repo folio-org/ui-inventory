@@ -23,6 +23,7 @@
 * Prevent auto-opening Items when searching Instances by ISBN/ISSN. Refs UIIN-3718.
 * Correct display section header for external links. Fixes UIIN-3731.
 * Remove unnecessary 'View in' prefix from custom links. Fixes UIIN-3732.
+* Use call-number id for redirect from browse to search. Refs UIIN-3728.
 * Use checkbox instead of icon when rendering custom links show setting value. Refs UIIN-3729.
 * Use subject ID for redirect from browse to search. Refs UIIN-3726.
 
