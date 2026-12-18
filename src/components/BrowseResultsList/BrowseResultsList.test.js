@@ -35,17 +35,20 @@ let history = createMemoryHistory({
 const defaultProps = {
   browseData: [
     {
+      id: 'id-aaa',
       fullCallNumber: 'Aaa',
       callNumber: 'Aaa',
       isAnchor: true,
       totalRecords: 0,
     },
     {
+      id: 'id-a-1958',
       fullCallNumber: 'A 1958 A 8050',
       callNumber: 'A 1958 A 8050',
       totalRecords: 1,
     },
     {
+      id: 'id-abba',
       fullCallNumber: 'ABBA',
       callNumber: 'ABBA',
       totalRecords: 2,
