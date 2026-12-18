@@ -23,6 +23,7 @@
 * Prevent auto-opening Items when searching Instances by ISBN/ISSN. Refs UIIN-3718.
 * Correct display section header for external links. Fixes UIIN-3731.
 * Remove unnecessary 'View in' prefix from custom links. Fixes UIIN-3732.
+* Use call-number id for redirect from browse to search. Refs UIIN-3728.
 
 ## [14.0.7](https://github.com/folio-org/ui-inventory/tree/v14.0.7) (2026-10-28)
 [Full Changelog](https://github.com/folio-org/ui-inventory/compare/v14.0.6...v14.0.7)

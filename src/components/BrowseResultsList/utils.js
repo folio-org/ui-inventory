@@ -113,15 +113,13 @@ export const getFullCallNumber = (row) => {
  * @returns {string} - The constructed query string for browsing call numbers.
  */
 const getCallNumberQuery = (qindex, data, row) => {
-  const fullCallNumber = getFullCallNumber(row);
-
   const isCallNumberBrowse = Object.values(browseCallNumberOptions).includes(qindex);
 
   if (!isCallNumberBrowse) {
     return '';
   }
 
-  let query = `itemFullCallNumbers="${escapeCqlValue(fullCallNumber)}"`;
+  let query = `callNumberId="${escapeCqlValue(row.id)}"`;
 
   const callNumberBrowseConfigId = browseCallNumberIndexToId[qindex];
 

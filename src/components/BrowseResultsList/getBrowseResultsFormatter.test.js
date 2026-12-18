@@ -104,11 +104,13 @@ describe('getBrowseResultsFormatter', () => {
     };
     const contentData = [
       {
+        id: 'id-call',
         fullCallNumber: 'CALL',
         isAnchor: true,
         totalRecords: 0,
       },
       {
+        id: 'id-call-suf',
         fullCallNumber: 'CALL SUF',
         callNumber: 'CALL',
         callNumberPrefix: 'PRE',
@@ -116,6 +118,7 @@ describe('getBrowseResultsFormatter', () => {
         totalRecords: 2,
       },
       {
+        id: 'id-"with"-quotes',
         fullCallNumber: '"WITH QUOTES" SUF 2',
         callNumber: '"WITH QUOTES"',
         callNumberPrefix: 'PRE',
@@ -172,13 +175,13 @@ describe('getBrowseResultsFormatter', () => {
         const query = queryString.stringify({
           selectedBrowseResult: true,
           qindex: queryIndexes.QUERY_SEARCH,
-          query: 'itemFullCallNumbers="PRE CALL SUF" and (item.effectiveCallNumberComponents.typeId=="dewey-id" or item.effectiveCallNumberComponents.typeId=="lc-id")',
+          query: 'callNumberId="id-call-suf" and (item.effectiveCallNumberComponents.typeId=="dewey-id" or item.effectiveCallNumberComponents.typeId=="lc-id")',
         });
 
         expect(getByText('PRE CALL SUF').href).toContain(`${INVENTORY_ROUTE}?${query}`);
       });
 
-      describe('when a call number has double quotes', () => {
+      describe('when a call number id has double quotes', () => {
         it('should escape the double quotes in the search parameters', async () => {
           const { getByText } = renderCallNumberList({
             formatter: getBrowseResultsFormatter({
@@ -190,7 +193,7 @@ describe('getBrowseResultsFormatter', () => {
           const query = queryString.stringify({
             selectedBrowseResult: true,
             qindex: queryIndexes.QUERY_SEARCH,
-            query: 'itemFullCallNumbers="PRE \\"WITH QUOTES\\" SUF 2" and (item.effectiveCallNumberComponents.typeId=="dewey-id" or item.effectiveCallNumberComponents.typeId=="lc-id")',
+            query: 'callNumberId="id-\\"with\\"-quotes" and (item.effectiveCallNumberComponents.typeId=="dewey-id" or item.effectiveCallNumberComponents.typeId=="lc-id")',
           });
 
           expect(getByText('PRE "WITH QUOTES" SUF 2').href).toContain(`${INVENTORY_ROUTE}?${query}`);
