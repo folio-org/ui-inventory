@@ -7,6 +7,7 @@ import { ControlledVocab } from '@folio/stripes/smart-components';
 import { validateCustomLink } from '@folio/stripes-acq-components';
 import {
   Checkbox,
+  Icon,
   Layer,
   Paneset,
 } from '@folio/stripes/components';
@@ -47,14 +48,12 @@ const getFieldComponents = (intl) => ({
 
 const getFormatter = (intl) => ({
   'show': ({ show }) => (
-    <div className={css.showField}>
-      <Checkbox
-        data-testid="formatter-column-show"
-        checked={show}
-        disabled
-        aria-label={intl.formatMessage({ id: 'ui-inventory.show' })}
-      />
-    </div>
+    show ?
+      <div className={css.showField} data-testid="formatter-column-show">
+        <Icon icon="check-circle" aria-label={intl.formatMessage({ id: 'ui-inventory.show' })} />
+      </div>
+      :
+      null
   )
 });
 
