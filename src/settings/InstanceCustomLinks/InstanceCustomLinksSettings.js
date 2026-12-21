@@ -94,7 +94,10 @@ export const InstanceCustomLinksSettings = ({ resources, dataKey: _dataKey, ...p
   };
 
   return (
-    <Layer isOpen>
+    <Layer
+      isOpen
+      contentLabel={intl.formatMessage({ id: 'ui-inventory.instanceCustomLinks' })}
+    >
       <Paneset isRoot>
         <TitleManager
           page={intl.formatMessage({ id: 'ui-inventory.settings.inventory.title' })}

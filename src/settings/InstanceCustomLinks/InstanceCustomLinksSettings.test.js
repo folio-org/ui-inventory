@@ -7,6 +7,7 @@ import {
 import { reducer as formReducer } from 'redux-form';
 
 import {
+  act,
   screen,
   waitFor,
   within,
@@ -84,7 +85,8 @@ const renderInstanceCustomLinksSettings = ({ records = [], perms = ALL_PERMS } =
 const getNewButton = () => screen.queryByRole('button', { name: /new/i });
 
 const openNewRow = async () => {
-  await userEvent.click(await screen.findByRole('button', { name: /new/i }));
+  const btn = await screen.findByRole('button', { name: /new/i });
+  await act(async () => { await userEvent.click(btn); });
 };
 
 const fillRow = async ({ name, linkText, link }) => {
@@ -92,12 +94,16 @@ const fillRow = async ({ name, linkText, link }) => {
 
   // Fields only show errors once touched, so focus every field even when leaving it empty.
   for (const [input, value] of [[nameInput, name], [linkTextInput, linkText], [linkInput, link]]) {
-    await userEvent.click(input);
-    if (value) await userEvent.paste(value);
+    await act(async () => {
+      await userEvent.click(input);
+      if (value) await userEvent.paste(value);
+    });
   }
 };
 
-const clickSave = () => userEvent.click(screen.getByRole('button', { name: /save/i }));
+const clickSave = () => act(async () => {
+  await userEvent.click(screen.getByRole('button', { name: /save/i }));
+});
 
 const rejectWith422 = (errors) => POST.mockRejectedValue({
   status: 422,
