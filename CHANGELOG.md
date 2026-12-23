@@ -25,6 +25,7 @@
 * Remove unnecessary 'View in' prefix from custom links. Fixes UIIN-3732.
 * Use call-number id for redirect from browse to search. Refs UIIN-3728.
 * Supply `contentLabel` to `<Layer>` in InstanceCustomLinks. Yay a11y! Refs UIIN-3741.
+* Use contributor ID for redirect from browse to search. Refs UIIN-3727.
 
 ## [14.0.7](https://github.com/folio-org/ui-inventory/tree/v14.0.7) (2026-10-28)
 [Full Changelog](https://github.com/folio-org/ui-inventory/compare/v14.0.6...v14.0.7)
