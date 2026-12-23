@@ -218,6 +218,7 @@ describe('getBrowseResultsFormatter', () => {
     };
     const contentData = [
       {
+        id: 'c44dc841-fcd7-48ca-bb1e-f2303823e7f5',
         isAnchor: true,
         name: 'Abe, Etsuo, 1949',
         contributorTypeId: ['contributorTypeId'],
@@ -225,6 +226,7 @@ describe('getBrowseResultsFormatter', () => {
         totalRecords: 2,
       },
       {
+        id: '70f1748e-ff2a-4f81-81ea-861f685e1e58',
         authorityId: 'authorityId',
         name: 'Antoniou, Grigoris',
         contributorTypeId: ['contributorTypeId'],
@@ -232,6 +234,7 @@ describe('getBrowseResultsFormatter', () => {
         totalRecords: 1,
       },
       {
+        id : '70f1748e-ff2a-4f81-81ea-861f685e1e58',
         name: 'Antoniou, Grigoris 2',
         contributorTypeId: ['contributorTypeId'],
         contributorNameTypeId: 'contributorNameTypeId',

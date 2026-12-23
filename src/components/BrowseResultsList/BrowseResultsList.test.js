@@ -105,6 +105,7 @@ const mockContext = {
 
 const contributorsData = [
   {
+    'id': '99ba2c08-ba54-4373-b746-58982e25e78a',
     'name': 'Toth, Josh',
     'contributorTypeId': [
       '6e09d47d-95e2-4d8a-831b-f777b8ef6d81'
@@ -378,6 +379,7 @@ describe('BrowseResultsList', () => {
   describe('when Instance record is linked to an authority record', () => {
     describe('by clicking on the icon of an authority app', () => {
       const record = {
+        id: 'afc3512e-7da5-4fbd-b8bf-180de059fe95',
         contributorNameTypeId: '2b94c631-fca9-4892-a730-03ee529ffe2a',
         isAnchor: false,
         name: 'McOrmond, Steven Craig (Test) 1971-',
