@@ -2,7 +2,6 @@ import { MemoryRouter } from 'react-router-dom';
 import { renderHook } from '@folio/jest-config-stripes/testing-library/react';
 
 import { useStripes } from '@folio/stripes/core';
-import { useVersionHistory } from '@folio/stripes-components';
 import { useUsersBatch } from '@folio/stripes-acq-components';
 
 import useInventoryVersionHistory, { versionsFormatter } from './useInventoryVersionHistory';
@@ -23,15 +22,10 @@ jest.mock('@folio/stripes-acq-components', () => ({
   formatDateTime: value => value,
   useUsersBatch: jest.fn(),
 }));
-jest.mock('@folio/stripes-components', () => ({
-  ...jest.requireActual('@folio/stripes-components'),
-  useVersionHistory: jest.fn(),
-}));
 
 describe('useInventoryVersionHistory', () => {
   beforeEach(() => {
     useUsersBatch.mockReturnValue({ users: [] });
-    useVersionHistory.mockReturnValue({ versions: [], isLoadMoreVisible: true });
     useStripes.mockReturnValue(stripes);
   });
 
