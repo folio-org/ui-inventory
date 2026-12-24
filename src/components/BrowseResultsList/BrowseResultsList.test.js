@@ -117,6 +117,7 @@ const contributorsData = [
 ];
 const subjectsData = [
   {
+    'id': '1ab9d8d8-036a-41f5-a1f3-66f002ac8d0d',
     'value': 'Trivia and miscellanea',
     'sourceId': 'sourceId',
     'typeId': 'typeId',
@@ -370,7 +371,7 @@ describe('BrowseResultsList', () => {
 
         expect(history.location.search).toContain('?filters=searchSubjectSource.sourceId%2C' +
           'searchSubjectType.typeId%2Cshared.true%2Cshared.false%2C' +
-          'tenantId.college&qindex=subject&query=Trivia%20and%20miscellanea&selectedBrowseResult=true');
+          'tenantId.college&qindex=querySearch&query=subjectId%3D%3D%221ab9d8d8-036a-41f5-a1f3-66f002ac8d0d%22&selectedBrowseResult=true');
       });
     });
   });

@@ -313,6 +313,7 @@ describe('getBrowseResultsFormatter', () => {
     };
     const contentData = [
       {
+        id: 'e0467caa-980a-44ee-8321-9f5a558aabec',
         isAnchor: true,
         value: 'Africa Politics and government 20th century',
         sourceId: 'sourceId1',
@@ -320,6 +321,7 @@ describe('getBrowseResultsFormatter', () => {
         totalRecords: 1,
       },
       {
+        id: '7275fbb8-172c-4042-a8f1-53c46a37b358',
         value: 'Corporate governance',
         sourceId: 'sourceId2',
         typeId: 'typeId2',

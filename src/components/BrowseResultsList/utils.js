@@ -137,6 +137,14 @@ const getCallNumberQuery = (qindex, data, row) => {
   return query;
 };
 
+const getSubjectQuery = (qindex, row) => {
+  if (qindex !== browseModeOptions.SUBJECTS) {
+    return '';
+  }
+
+  return `${queryIndexes.SUBJECT_ID}=="${escapeCqlValue(row.id)}"`;
+};
+
 const getContributorQuery = (qindex, row) => {
   if (qindex !== browseModeOptions.CONTRIBUTORS) {
     return '';
@@ -149,6 +157,7 @@ export const getSearchParams = (row, qindex, allFilters, data) => {
   const filters = getExtraFilters(row, qindex, allFilters);
   const classificationQuery = getClassificationQuery(qindex, data, row);
   const callNumberQuery = getCallNumberQuery(qindex, data, row);
+  const subjectQuery = getSubjectQuery(qindex, row);
   const contributorQuery = getContributorQuery(qindex, row);
 
   const classificationOption = {
@@ -160,6 +169,12 @@ export const getSearchParams = (row, qindex, allFilters, data) => {
   const callNumberOption = {
     qindex: queryIndexes.QUERY_SEARCH,
     query: callNumberQuery,
+    ...filters,
+  };
+
+  const subjectOption = {
+    qindex: queryIndexes.QUERY_SEARCH,
+    query: subjectQuery,
     ...filters,
   };
 
@@ -181,11 +196,7 @@ export const getSearchParams = (row, qindex, allFilters, data) => {
     [browseModeOptions.DEWEY_CLASSIFICATION]: classificationOption,
     [browseModeOptions.LC_CLASSIFICATION]: classificationOption,
     [browseModeOptions.CONTRIBUTORS]: contributorOption,
-    [browseModeOptions.SUBJECTS]: {
-      qindex: queryIndexes.SUBJECT,
-      query: row.value,
-      ...filters,
-    },
+    [browseModeOptions.SUBJECTS]: subjectOption,
   };
 
   return optionsMap[qindex];
